@@ -8,7 +8,7 @@
  * @author Matthias
  * @copyright 2026
  * @license BSD-3-Clause
- * @version 1.0.5
+ * @version 1.0.6
  */
 
 if (!defined('SMF'))
@@ -81,8 +81,20 @@ function mcp_gnt_load_theme()
 		return;
 
 	$excluded_actions = [
-		'admin', 'post', 'post2', 'pm', 'profile', 'xmlhttp', 'helpadmin',
+		// Account and administrative workflows.
+		'acceptagreement', 'admin', 'agreement', 'coppa', 'helpadmin',
+		'login', 'login2', 'logintfa', 'logout', 'pm', 'profile', 'reminder',
+		'sendactivation', 'signup', 'signup2',
+
+		// Posting and moderation workflows have their own forms, editors,
+		// AJAX controls, or global JavaScript state. A second post editor can
+		// collide with those controls (notably the split/merge topic pages).
+		'announce', 'editpoll', 'editpoll2', 'mergetopics', 'moderate',
+		'movetopic', 'movetopic2', 'post', 'post2', 'reporttm', 'splittopics',
+
+		// Non-page and special-output actions.
 		'printpage', 'quotefast', 'quickmod', 'quickmod2', 'verificationcode',
+		'xmlhttp',
 		// SMF uses action=suggest for member-name autocomplete, including
 		// the "To:" field when composing private messages. The global
 		// composer must never initialize on this AJAX endpoint.
@@ -90,8 +102,14 @@ function mcp_gnt_load_theme()
 	];
 
 	$current_action = isset($_REQUEST['action']) ? (string) $_REQUEST['action'] : '';
+	$current_subaction = isset($_REQUEST['sa']) ? (string) $_REQUEST['sa'] : '';
 
 	if (!empty($context['xml']) || in_array($current_action, $excluded_actions, true))
+		return;
+
+	// The calendar itself is a normal content page, but its post subaction
+	// embeds SMF's native posting form and must not receive another editor.
+	if ($current_action === 'calendar' && in_array($current_subaction, ['post', 'ical'], true))
 		return;
 
 	// Do not show the global composer on board/message-index pages (index.php?board=x.x).

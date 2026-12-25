@@ -2,6 +2,13 @@
 
 All notable changes to Global New Topic are documented in this file.
 
+## [1.0.6] - 2026-12-22
+
+### Fixed
+
+- Prevented Global New Topic from loading on SMF's split/merge-topic workflows, so their native AJAX and selection controls work normally.
+- Excluded other core account, posting, and moderation forms that provide their own editor or specialized JavaScript controls, while keeping normal content pages such as the calendar available.
+
 ## [1.0.5] - 2026-11-05
 
 ### Fixed
@@ -58,6 +65,7 @@ All notable changes to Global New Topic are documented in this file.
 - Added native SMF editor, preview, draft, attachment, and additional-option support.
 - Added per-member-group visibility settings and English, German, and German informal translations.
 
+[1.0.6]: https://github.com/Matthias1372/SMF-Global-New-Topic/compare/1.0.5...1.0.6
 [1.0.5]: https://github.com/Matthias1372/SMF-Global-New-Topic/compare/1.0.1...1.0.5
 [1.0.1]: https://github.com/Matthias1372/SMF-Global-New-Topic/compare/48df2e15d2512f643079cb037be8c5825265f6a1...95a275c8111a39e93c8e3be26fd9f2dc4004b70d
 [1.0.0]: https://github.com/Matthias1372/SMF-Global-New-Topic/releases/tag/1.0.0

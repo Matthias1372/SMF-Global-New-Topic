@@ -8,7 +8,7 @@
  * @author Matthias
  * @copyright 2026
  * @license BSD-3-Clause
- * @version 1.0.5
+ * @version 1.0.6
  */
 
 // Global New Topic - Deutsch (Sie)
